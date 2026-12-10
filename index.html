@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#8b5cf6" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="رژیم موکا" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+
+<title>رژیم غذایی موکا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060e;
+  --bg2:#0d0b1d;
+  --card:#141126;
+  --card2:#1a1633;
+  --line:#2b2450;
+  --txt:#f2efff;
+  --mut:#a79fd0;
+  --vio:#9d6bff;
+  --vio2:#c084fc;
+  --cyn:#2dd4ee;
+  --cor:#ff7a59;
+  --lim:#b8e62e;
+  --pnk:#ff5da2;
+  --sun:#ffc53d;
+  --radius:20px;
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(900px 480px at 110% -80px, rgba(157,107,255,.20), transparent 60%),
+    radial-gradient(700px 420px at -10% 30%, rgba(45,212,238,.10), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+  color:var(--txt);
+  font-family:"Vazirmatn",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  line-height:1.75;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:clamp(28px,6vw,44px);font-weight:900;margin:6px 0 4px;line-height:1.3}
+h2{font-size:clamp(21px,4.4vw,28px);font-weight:800;margin:34px 0 6px;line-height:1.4}
+h3{font-size:18px;font-weight:800;margin:0 0 6px}
+p{margin:6px 0}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+bdi,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.num{font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{padding:14px 2px 4px}
+.hero .lead{color:var(--mut);font-size:16px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.dot-v{background:var(--vio)} .dot-c{background:var(--cyn)} .dot-o{background:var(--cor)} .dot-l{background:var(--lim)} .dot-p{background:var(--pnk)} .dot-s{background:var(--sun)}
+
+/* cards & grids */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}
+.grid{display:grid;gap:12px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.tag-v{background:rgba(157,107,255,.18);color:var(--vio2)}
+.tag-c{background:rgba(45,212,238,.14);color:var(--cyn)}
+.tag-o{background:rgba(255,122,89,.15);color:var(--cor)}
+.tag-l{background:rgba(184,230,46,.13);color:var(--lim)}
+.tag-p{background:rgba(255,93,162,.14);color:var(--pnk)}
+.tag-s{background:rgba(255,197,61,.14);color:var(--sun)}
+
+/* macro bar */
+.mbar{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:10px 0 4px;border:1px solid var(--line)}
+.mbar span{display:block;height:100%}
+.mp{background:var(--pnk)} .mc{background:var(--cyn)} .mf{background:var(--sun)}
+.mleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+.mleg b{color:var(--txt)}
+.bigstat{font-size:30px;font-weight:900;line-height:1.2}
+
+/* day switch */
+.dswitch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.dbtn{appearance:none;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:800;min-height:44px}
+.dbtn[aria-selected="true"]{background:linear-gradient(120deg,#5b2ee5,#9d6bff);color:#fff;border-color:transparent}
+.day{display:none}
+.day.on{display:block}
+
+/* meal */
+.meal{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;background:rgba(255,255,255,.02)}
+.meal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:8px}
+.meal-head .t{font-weight:800;font-size:16.5px}
+.meal-head .time{color:var(--cyn);font-weight:800;font-size:14px}
+.meal-head .tot{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 4px;text-align:right;vertical-align:top}
+th{color:var(--mut);font-weight:700;font-size:12.5px;border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid rgba(43,36,80,.55)}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:center;white-space:nowrap}
+.daytot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.daytot span{background:rgba(157,107,255,.14);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13.5px;font-weight:700}
+
+/* timeline */
+.tl{list-style:none;margin:8px 0;padding:0}
+.tl li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:none}
+.tl .tm{flex:none;width:86px;font-weight:900;color:var(--sun)}
+.tl .what b{display:block}
+
+/* fruit + suggestions */
+.fruit{display:flex;flex-direction:column;gap:2px}
+.fruit .fname{font-weight:800;font-size:16px}
+.fruit .fk{color:var(--lim);font-weight:800;font-size:14px}
+.sug p{color:var(--mut);font-size:14px;margin:2px 0}
+.sug .mac{font-size:13px;font-weight:700;color:var(--txt)}
+
+ul.tight{margin:6px 0;padding-right:18px}
+ul.tight li{margin:3px 0}
+.note{border:1px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--mut);font-size:14px;margin:12px 0}
+.src{font-size:12px;color:var(--mut)}
+.src a{color:var(--cyn)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:13px}
+@media(max-width:560px){
+  td.n,th.n{font-size:12.5px;padding:5px 2px}
+  table{font-size:13px}
+  .tl .tm{width:70px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <h1>رژیم غذایی موکا</h1>
+    <p class="lead">برنامه غذایی روی ساعت واقعی روزت: بیداری <bdi class="num">11:00</bdi>، تمرین <bdi class="num">12:00</bdi>، سرکار <bdi class="num">16:00–23:00</bdi>. هدف این فاز: حجمِ آهسته و تمیز — عضله برای پر کردن پوست شل، بدون اینکه کمر جلو بیاید.</p>
+    <div class="chips">
+      <span class="chip"><i class="dot-p"></i> روز تمرین: <bdi class="num">≈2,400</bdi> کالری</span>
+      <span class="chip"><i class="dot-c"></i> روز استراحت: <bdi class="num">≈2,200</bdi> کالری</span>
+      <span class="chip"><i class="dot-v"></i> پروتئین: <bdi class="num">130–140 g</bdi> در روز</span>
+      <span class="chip"><i class="dot-l"></i> قدم روزانه: <bdi class="num">6,000–8,000</bdi></span>
+      <span class="chip"><i class="dot-o"></i> سرعت هدف: <bdi class="num">+0.15–0.25 kg</bdi> در هفته</span>
+      <span class="chip"><i class="dot-s"></i> سقف کمر این فاز: <bdi class="num">84 cm</bdi></span>
+    </div>
+  </header>
+
+  <!-- ============================================================= -->
+  <!-- =======================  NUTRITION  ========================= -->
+  <!-- ============================================================= -->
+  <section>
+
+    <h2>هدف‌های روزانه</h2>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag tag-p">روز تمرین</span>
+        <div class="bigstat num">≈2,400 <span style="font-size:15px">کالری</span></div>
+        <div class="mbar"><span class="mp" style="width:22%"></span><span class="mc" style="width:54%"></span><span class="mf" style="width:24%"></span></div>
+        <div class="mleg"><span>پروتئین <b class="num">≈135 g</b></span><span>کربوهیدرات <b class="num">≈325 g</b></span><span>چربی <b class="num">≈58 g</b></span></div>
+        <p class="small mut">مازاد فقط <bdi class="num">+150–250</bdi> کالری بالای نگه‌دارنده است؛ مازاد بزرگ‌تر عضله بیشتری نمی‌سازد، فقط چربی بیشتری می‌آورد (Iraki 2019).</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-c">روز استراحت</span>
+        <div class="bigstat num">≈2,200 <span style="font-size:15px">کالری</span></div>
+        <div class="mbar"><span class="mp" style="width:25%"></span><span class="mc" style="width:51%"></span><span class="mf" style="width:24%"></span></div>
+        <div class="mleg"><span>پروتئین <b class="num">≈135 g</b></span><span>کربوهیدرات <b class="num">≈280 g</b></span><span>چربی <b class="num">≈58 g</b></span></div>
+        <p class="small mut">پروتئین روزهای استراحت هم ثابت می‌ماند (بازه پژوهشی: <bdi class="num">1.6–2.2 g/kg</bdi> یعنی <bdi class="num">101–139 g</bdi> برای ۶۳ کیلو)؛ فقط کربوهیدرات کمتر می‌شود و کارن حذف می‌شود.</p>
+      </div>
+    </div>
+
+    <h2>ساعت‌بندی روزت</h2>
+    <div class="card">
+      <ul class="tl">
+        <li><span class="tm num">11:00</span><span class="what"><b>بیداری</b><span class="mut">یک لیوان آب؛ وزن‌کشی صبح ناشتا، فقط میانگین ۷ روزه مهم است.</span></span></li>
+        <li><span class="tm num">11:30</span><span class="what"><b>صبحانه پیش‌تمرین</b><span class="mut">کربوهیدرات سریع‌الهضم + پروتئین متوسط؛ چربی کم تا سنگین نشوی.</span></span></li>
+        <li><span class="tm num">12:00</span><span class="what"><b>تمرین</b><span class="mut">حدود ۹۰ دقیقه. حین تمرین فقط آب.</span></span></li>
+        <li><span class="tm num">13:45</span><span class="what"><b>بلافاصله بعد تمرین</b><span class="mut">نصف سروینگ کارن (روزهای تمرین) — سوخت‌گیری سریع قبل از ناهار.</span></span></li>
+        <li><span class="tm num">14:15</span><span class="what"><b>ناهار اصلی</b><span class="mut">بزرگ‌ترین وعده روز: پروتئین بالا + برنج/ماکارونی.</span></span></li>
+        <li><span class="tm num">15:30</span><span class="what"><b>وعده قبل از سرکار</b><span class="mut">سیرکننده و قابل‌حمل؛ تو را تا میان‌وعده سرکار نگه می‌دارد.</span></span></li>
+        <li><span class="tm num">19:30</span><span class="what"><b>میان‌وعده سرکار</b><span class="mut">میوه + یک منبع پروتئین/چربی خوب؛ جلوی گرسنگی آخر شب را می‌گیرد.</span></span></li>
+        <li><span class="tm num">23:15</span><span class="what"><b>شام</b><span class="mut">پروتئین کامل + کربوهیدرات متوسط؛ نه آن‌قدر سنگین که خوابت را خراب کند.</span></span></li>
+      </ul>
+    </div>
+
+    <h2>منوهای چرخشی — هر روز یکی</h2>
+    <p class="mut">سه منوی روز تمرین و یک منوی روز استراحت. بین A و B و C بچرخ تا رژیم تکراری نشود؛ مقدارها وزنِ <b>پخته</b> هستند مگر جایی که نوشته شده خشک.</p>
+    <div class="dswitch" role="tablist" aria-label="انتخاب منو">
+      <button class="dbtn" data-day="dayA" aria-selected="true">روز A · جوجه و برنج</button>
+      <button class="dbtn" data-day="dayB" aria-selected="false">روز B · ماکارونی و گوشت</button>
+      <button class="dbtn" data-day="dayC" aria-selected="false">روز C · غذای خانه</button>
+      <button class="dbtn" data-day="dayR" aria-selected="false">روز استراحت</button>
+    </div>
+
+    <!-- ===== DAY A ===== -->
+    <div class="day on" id="dayA">
+      <div class="meal">
+        <div class="meal-head"><span class="t">صبحانه — جو دوسرِ کره بادام‌زمینی</span><span class="time num">11:30</span><span class="tot num">438 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>جو دوسر (خشک)</td><td class="n num">40 g</td><td class="n num">156</td><td class="n num">5</td><td class="n num">26</td><td class="n num">3</td></tr>
+        <tr><td>شیر کم‌چرب</td><td class="n num">200 ml</td><td class="n num">88</td><td class="n num">7</td><td class="n num">10</td><td class="n num">2</td></tr>
+        <tr><td>عسل</td><td class="n num">10 g</td><td class="n num">30</td><td class="n num">0</td><td class="n num">8</td><td class="n num">0</td></tr>
+        <tr><td>کره بادام‌زمینی بو داده</td><td class="n num">10 g</td><td class="n num">59</td><td class="n num">2.5</td><td class="n num">2</td><td class="n num">5</td></tr>
+        <tr><td>موز متوسط</td><td class="n num">1 عدد</td><td class="n num">105</td><td class="n num">1</td><td class="n num">27</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">بعد تمرین — کارن</span><span class="time num">13:45</span><span class="tot num">140 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>پودر کربوهیدرات کارن (نصف سروینگ)</td><td class="n num">38 g</td><td class="n num">140</td><td class="n num">0</td><td class="n num">35</td><td class="n num">0</td></tr></table>
+        <p class="small mut">سروینگ کامل کارن <bdi class="num">75 g</bdi> = <bdi class="num">280 kcal</bdi> و <bdi class="num">70 g</bdi> کربوهیدرات؛ نصفش برای دور تمرین کافی است و بقیه کربو از ناهار می‌آید.</p>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">ناهار اصلی — جوجه‌کباب و برنج</span><span class="time num">14:15</span><span class="tot num">714 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>برنج پخته</td><td class="n num">280 g</td><td class="n num">364</td><td class="n num">7.5</td><td class="n num">78</td><td class="n num">1</td></tr>
+        <tr><td>جوجه‌کباب (پخته)</td><td class="n num">150 g</td><td class="n num">270</td><td class="n num">39</td><td class="n num">0</td><td class="n num">10.5</td></tr>
+        <tr><td>ماست کم‌چرب</td><td class="n num">100 g</td><td class="n num">60</td><td class="n num">4</td><td class="n num">5</td><td class="n num">2</td></tr>
+        <tr><td>سالاد شیرازی / سبزی خوردن</td><td class="n">آزاد</td><td class="n num">20</td><td class="n num">0</td><td class="n num">5</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">قبل سرکار — نان سه نان و تخم‌مرغ</span><span class="time num">15:30</span><span class="tot num">323 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>نان پروتئینی سه نان</td><td class="n num">2 برش</td><td class="n num">168</td><td class="n num">12</td><td class="n num">24</td><td class="n num">2</td></tr>
+        <tr><td>تخم‌مرغ آب‌پز</td><td class="n num">2 عدد</td><td class="n num">140</td><td class="n num">12</td><td class="n num">1</td><td class="n num">10</td></tr>
+        <tr><td>خیار و گوجه</td><td class="n">آزاد</td><td class="n num">15</td><td class="n num">0</td><td class="n num">3</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">میان‌وعده سرکار</span><span class="time num">19:30</span><span class="tot num">319 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>شیر کم‌چرب</td><td class="n num">200 ml</td><td class="n num">88</td><td class="n num">7</td><td class="n num">10</td><td class="n num">2</td></tr>
+        <tr><td>سیب متوسط</td><td class="n num">1 عدد</td><td class="n num">95</td><td class="n num">0</td><td class="n num">25</td><td class="n num">0</td></tr>
+        <tr><td>بادام خام</td><td class="n num">15 g</td><td class="n num">86</td><td class="n num">3</td><td class="n num">3</td><td class="n num">7.5</td></tr>
+        <tr><td>خرما</td><td class="n num">2 عدد</td><td class="n num">50</td><td class="n num">0</td><td class="n num">13</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">شام — مرغ و برنج سبک</span><span class="time num">23:15</span><span class="tot num">468 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>سینه مرغ پخته</td><td class="n num">110 g</td><td class="n num">182</td><td class="n num">34</td><td class="n num">0</td><td class="n num">4</td></tr>
+        <tr><td>برنج پخته</td><td class="n num">170 g</td><td class="n num">221</td><td class="n num">4.5</td><td class="n num">48</td><td class="n num">0.5</td></tr>
+        <tr><td>سبزیجات پخته + روغن زیتون</td><td class="n num">5 g روغن</td><td class="n num">65</td><td class="n num">0</td><td class="n num">5</td><td class="n num">5</td></tr></table>
+      </div>
+      <div class="daytot"><span>مجموع روز A: <bdi class="num">≈2,400 kcal</bdi></span><span>پروتئین <bdi class="num">≈138 g</bdi></span><span>کربوهیدرات <bdi class="num">≈315 g</bdi></span><span>چربی <bdi class="num">≈55 g</bdi></span></div>
+    </div>
+
+    <!-- ===== DAY B ===== -->
+    <div class="day" id="dayB">
+      <div class="meal">
+        <div class="meal-head"><span class="t">صبحانه — تخم‌مرغ، نان سه نان و پنیر</span><span class="time num">11:30</span><span class="tot num">482 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>نان پروتئینی سه نان</td><td class="n num">3 برش</td><td class="n num">252</td><td class="n num">18</td><td class="n num">36</td><td class="n num">3</td></tr>
+        <tr><td>تخم‌مرغ (آب‌پز یا نیمرو کم‌روغن)</td><td class="n num">2 عدد</td><td class="n num">140</td><td class="n num">12</td><td class="n num">1</td><td class="n num">10</td></tr>
+        <tr><td>پنیر سفید کم‌چرب</td><td class="n num">30 g</td><td class="n num">75</td><td class="n num">4</td><td class="n num">1</td><td class="n num">5</td></tr>
+        <tr><td>خیار، گوجه، سبزی</td><td class="n">آزاد</td><td class="n num">15</td><td class="n num">0</td><td class="n num">3</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">بعد تمرین — کارن و موز</span><span class="time num">13:45</span><span class="tot num">295 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>پودر کارن (نصف سروینگ)</td><td class="n num">38 g</td><td class="n num">140</td><td class="n num">0</td><td class="n num">35</td><td class="n num">0</td></tr>
+        <tr><td>موز متوسط</td><td class="n num">1 عدد</td><td class="n num">105</td><td class="n num">1</td><td class="n num">27</td><td class="n num">0</td></tr>
+        <tr><td>خرما</td><td class="n num">2 عدد</td><td class="n num">50</td><td class="n num">0</td><td class="n num">13</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">ناهار اصلی — ماکارونی با گوشت چرخ‌کرده</span><span class="time num">14:15</span><span class="tot num">801 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>ماکارونی پخته</td><td class="n num">330 g</td><td class="n num">521</td><td class="n num">19</td><td class="n num">102</td><td class="n num">3</td></tr>
+        <tr><td>گوشت چرخ‌کرده پخته (کم‌چرب)</td><td class="n num">100 g</td><td class="n num">250</td><td class="n num">26</td><td class="n num">0</td><td class="n num">15</td></tr>
+        <tr><td>سس گوجه و پیاز و فلفل دلمه</td><td class="n">—</td><td class="n num">30</td><td class="n num">1</td><td class="n num">6</td><td class="n num">0</td></tr></table>
+        <p class="small mut">گوشت را با روغن خودش تفت بده و روغن اضافه نکن؛ همین یک کار، چربی وعده را کنترل می‌کند.</p>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">قبل سرکار — ماست یونانی و گردو</span><span class="time num">15:30</span><span class="tot num">185 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>ماست یونانی کم‌چرب</td><td class="n num">150 g</td><td class="n num">90</td><td class="n num">15</td><td class="n num">6</td><td class="n num">1</td></tr>
+        <tr><td>عسل</td><td class="n num">10 g</td><td class="n num">30</td><td class="n num">0</td><td class="n num">8</td><td class="n num">0</td></tr>
+        <tr><td>گردو</td><td class="n num">10 g</td><td class="n num">65</td><td class="n num">1.5</td><td class="n num">1</td><td class="n num">6.5</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">میان‌وعده سرکار — ساندویچ کره بادام‌زمینی</span><span class="time num">19:30</span><span class="tot num">244 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>نان پروتئینی سه نان</td><td class="n num">1 برش</td><td class="n num">84</td><td class="n num">6</td><td class="n num">12</td><td class="n num">1</td></tr>
+        <tr><td>کره بادام‌زمینی بو داده</td><td class="n num">15 g</td><td class="n num">90</td><td class="n num">4</td><td class="n num">3</td><td class="n num">8</td></tr>
+        <tr><td>پرتقال</td><td class="n num">1 عدد</td><td class="n num">70</td><td class="n num">1</td><td class="n num">17</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">شام — مرغ و سیب‌زمینی</span><span class="time num">23:15</span><span class="tot num">404 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>سینه مرغ پخته</td><td class="n num">100 g</td><td class="n num">165</td><td class="n num">31</td><td class="n num">0</td><td class="n num">3.5</td></tr>
+        <tr><td>سیب‌زمینی آب‌پز</td><td class="n num">200 g</td><td class="n num">174</td><td class="n num">4</td><td class="n num">40</td><td class="n num">0</td></tr>
+        <tr><td>سالاد + روغن زیتون</td><td class="n num">5 g روغن</td><td class="n num">65</td><td class="n num">0</td><td class="n num">5</td><td class="n num">5</td></tr></table>
+      </div>
+      <div class="daytot"><span>مجموع روز B: <bdi class="num">≈2,410 kcal</bdi></span><span>پروتئین <bdi class="num">≈140 g</bdi></span><span>کربوهیدرات <bdi class="num">≈302 g</bdi></span><span>چربی <bdi class="num">≈61 g</bdi></span></div>
+    </div>
+
+    <!-- ===== DAY C ===== -->
+    <div class="day" id="dayC">
+      <div class="meal">
+        <div class="meal-head"><span class="t">صبحانه — جو دوسر و تخم‌مرغ</span><span class="time num">11:30</span><span class="tot num">479 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>جو دوسر (خشک)</td><td class="n num">40 g</td><td class="n num">156</td><td class="n num">5</td><td class="n num">26</td><td class="n num">3</td></tr>
+        <tr><td>شیر کم‌چرب</td><td class="n num">250 ml</td><td class="n num">110</td><td class="n num">9</td><td class="n num">12</td><td class="n num">3</td></tr>
+        <tr><td>کره بادام‌زمینی بو داده</td><td class="n num">15 g</td><td class="n num">90</td><td class="n num">4</td><td class="n num">3</td><td class="n num">8</td></tr>
+        <tr><td>نصف موز + دارچین</td><td class="n num">½ عدد</td><td class="n num">53</td><td class="n num">0.5</td><td class="n num">14</td><td class="n num">0</td></tr>
+        <tr><td>تخم‌مرغ آب‌پز</td><td class="n num">1 عدد</td><td class="n num">70</td><td class="n num">6</td><td class="n num">0.5</td><td class="n num">5</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">بعد تمرین — کارن با شیر</span><span class="time num">13:45</span><span class="tot num">228 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>پودر کارن (نصف سروینگ)</td><td class="n num">38 g</td><td class="n num">140</td><td class="n num">0</td><td class="n num">35</td><td class="n num">0</td></tr>
+        <tr><td>شیر کم‌چرب</td><td class="n num">200 ml</td><td class="n num">88</td><td class="n num">7</td><td class="n num">10</td><td class="n num">2</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">ناهار — غذای خانه (خورشت و برنج)</span><span class="time num">14:15</span><span class="tot num">744 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>برنج پخته</td><td class="n num">280 g</td><td class="n num">364</td><td class="n num">7.5</td><td class="n num">78</td><td class="n num">1</td></tr>
+        <tr><td>خورشت خانه (قیمه/قورمه با گوشت)</td><td class="n num">150 g</td><td class="n num">300</td><td class="n num">18</td><td class="n num">12</td><td class="n num">18</td></tr>
+        <tr><td>ماست کم‌چرب</td><td class="n num">100 g</td><td class="n num">60</td><td class="n num">4</td><td class="n num">5</td><td class="n num">2</td></tr>
+        <tr><td>سالاد</td><td class="n">آزاد</td><td class="n num">20</td><td class="n num">0</td><td class="n num">5</td><td class="n num">0</td></tr></table>
+        <p class="small mut">عدد خورشت میانگین است و با روغنِ پخت خانه بالا و پایین می‌شود؛ سهم گوشت خورشت را کامل بردار و از روغن روی خورشت رد شو.</p>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">قبل سرکار — ساندویچ مرغ با نان سه نان</span><span class="time num">15:30</span><span class="tot num">310 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>نان پروتئینی سه نان</td><td class="n num">2 برش</td><td class="n num">168</td><td class="n num">12</td><td class="n num">24</td><td class="n num">2</td></tr>
+        <tr><td>مرغ ریش‌ریش (پخته)</td><td class="n num">80 g</td><td class="n num">132</td><td class="n num">25</td><td class="n num">0</td><td class="n num">3</td></tr>
+        <tr><td>کاهو و خیارشور</td><td class="n">آزاد</td><td class="n num">10</td><td class="n num">0</td><td class="n num">2</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">میان‌وعده سرکار</span><span class="time num">19:30</span><span class="tot num">266 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>موز متوسط</td><td class="n num">1 عدد</td><td class="n num">105</td><td class="n num">1</td><td class="n num">27</td><td class="n num">0</td></tr>
+        <tr><td>بادام خام</td><td class="n num">15 g</td><td class="n num">86</td><td class="n num">3</td><td class="n num">3</td><td class="n num">7.5</td></tr>
+        <tr><td>خرما</td><td class="n num">3 عدد</td><td class="n num">75</td><td class="n num">0</td><td class="n num">20</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">شام — املت و نان سه نان</span><span class="time num">23:15</span><span class="tot num">393 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>املت گوجه (تخم‌مرغ)</td><td class="n num">3 عدد</td><td class="n num">210</td><td class="n num">18</td><td class="n num">2</td><td class="n num">15</td></tr>
+        <tr><td>نان پروتئینی سه نان</td><td class="n num">2 برش</td><td class="n num">168</td><td class="n num">12</td><td class="n num">24</td><td class="n num">2</td></tr>
+        <tr><td>سبزی خوردن</td><td class="n">آزاد</td><td class="n num">15</td><td class="n num">0</td><td class="n num">3</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="daytot"><span>مجموع روز C: <bdi class="num">≈2,420 kcal</bdi></span><span>پروتئین <bdi class="num">≈132 g</bdi></span><span>کربوهیدرات <bdi class="num">≈305 g</bdi></span><span>چربی <bdi class="num">≈62 g</bdi></span></div>
+    </div>
+
+    <!-- ===== REST DAY ===== -->
+    <div class="day" id="dayR">
+      <div class="meal">
+        <div class="meal-head"><span class="t">صبحانه کامل</span><span class="time num">11:30</span><span class="tot num">497 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>تخم‌مرغ کامل</td><td class="n num">2 عدد</td><td class="n num">140</td><td class="n num">12</td><td class="n num">1</td><td class="n num">10</td></tr>
+        <tr><td>سفیده تخم‌مرغ</td><td class="n num">2 عدد</td><td class="n num">34</td><td class="n num">7</td><td class="n num">0</td><td class="n num">0</td></tr>
+        <tr><td>نان پروتئینی سه نان</td><td class="n num">2 برش</td><td class="n num">168</td><td class="n num">12</td><td class="n num">24</td><td class="n num">2</td></tr>
+        <tr><td>پنیر سفید کم‌چرب</td><td class="n num">30 g</td><td class="n num">75</td><td class="n num">4</td><td class="n num">1</td><td class="n num">5</td></tr>
+        <tr><td>گردو</td><td class="n num">10 g</td><td class="n num">65</td><td class="n num">1.5</td><td class="n num">1</td><td class="n num">6.5</td></tr>
+        <tr><td>خیار و گوجه</td><td class="n">آزاد</td><td class="n num">15</td><td class="n num">0</td><td class="n num">3</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">ناهار — مرغ و برنج</span><span class="time num">14:00</span><span class="tot num">659 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>برنج پخته</td><td class="n num">280 g</td><td class="n num">364</td><td class="n num">7.5</td><td class="n num">78</td><td class="n num">1</td></tr>
+        <tr><td>سینه مرغ پخته</td><td class="n num">130 g</td><td class="n num">215</td><td class="n num">40</td><td class="n num">0</td><td class="n num">5</td></tr>
+        <tr><td>ماست کم‌چرب</td><td class="n num">100 g</td><td class="n num">60</td><td class="n num">4</td><td class="n num">5</td><td class="n num">2</td></tr>
+        <tr><td>سالاد</td><td class="n">آزاد</td><td class="n num">20</td><td class="n num">0</td><td class="n num">5</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">عصرانه قبل سرکار — جو دوسر کوچک</span><span class="time num">15:30</span><span class="tot num">288 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>جو دوسر (خشک)</td><td class="n num">30 g</td><td class="n num">117</td><td class="n num">4</td><td class="n num">20</td><td class="n num">2</td></tr>
+        <tr><td>شیر کم‌چرب</td><td class="n num">200 ml</td><td class="n num">88</td><td class="n num">7</td><td class="n num">10</td><td class="n num">2</td></tr>
+        <tr><td>عسل</td><td class="n num">10 g</td><td class="n num">30</td><td class="n num">0</td><td class="n num">8</td><td class="n num">0</td></tr>
+        <tr><td>نصف موز</td><td class="n num">½ عدد</td><td class="n num">53</td><td class="n num">0.5</td><td class="n num">14</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">میان‌وعده سرکار</span><span class="time num">19:30</span><span class="tot num">323 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>سیب متوسط</td><td class="n num">1 عدد</td><td class="n num">95</td><td class="n num">0</td><td class="n num">25</td><td class="n num">0</td></tr>
+        <tr><td>کره بادام‌زمینی بو داده</td><td class="n num">15 g</td><td class="n num">90</td><td class="n num">4</td><td class="n num">3</td><td class="n num">8</td></tr>
+        <tr><td>شیر کم‌چرب</td><td class="n num">200 ml</td><td class="n num">88</td><td class="n num">7</td><td class="n num">10</td><td class="n num">2</td></tr>
+        <tr><td>خرما</td><td class="n num">2 عدد</td><td class="n num">50</td><td class="n num">0</td><td class="n num">13</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="meal">
+        <div class="meal-head"><span class="t">شام سبک — عدسی</span><span class="time num">23:15</span><span class="tot num">441 kcal</span></div>
+        <table><tr><th>قلم</th><th class="n">مقدار</th><th class="n">کالری</th><th class="n">پروتئین</th><th class="n">کربو</th><th class="n">چربی</th></tr>
+        <tr><td>عدس پخته</td><td class="n num">200 g</td><td class="n num">232</td><td class="n num">18</td><td class="n num">40</td><td class="n num">1</td></tr>
+        <tr><td>نان پروتئینی سه نان</td><td class="n num">1 برش</td><td class="n num">84</td><td class="n num">6</td><td class="n num">12</td><td class="n num">1</td></tr>
+        <tr><td>ماست کم‌چرب</td><td class="n num">100 g</td><td class="n num">60</td><td class="n num">4</td><td class="n num">5</td><td class="n num">2</td></tr>
+        <tr><td>روغن زیتون روی عدسی</td><td class="n num">5 g</td><td class="n num">45</td><td class="n num">0</td><td class="n num">0</td><td class="n num">5</td></tr>
+        <tr><td>سالاد</td><td class="n">آزاد</td><td class="n num">20</td><td class="n num">0</td><td class="n num">5</td><td class="n num">0</td></tr></table>
+      </div>
+      <div class="daytot"><span>مجموع روز استراحت: <bdi class="num">≈2,210 kcal</bdi></span><span>پروتئین <bdi class="num">≈139 g</bdi></span><span>کربوهیدرات <bdi class="num">≈264 g</bdi></span><span>چربی <bdi class="num">≈55 g</bdi></span></div>
+      <div class="note">روز استراحت کارن ندارد. قدم‌ها همان <bdi class="num">6,000–8,000</bdi> می‌ماند — قدم، اهرم اصلی کنترل سرعت حجم است، نه کم‌کردن غذا.</div>
+    </div>
+
+    <!-- ===== CENAN + KAREN ===== -->
+    <h2>دو قلم ثابت برنامه</h2>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag tag-s">تأییدشده از روی بسته خودت</span>
+        <h3>نان پروتئینی سه نان</h3>
+        <table>
+          <tr><th>هر برش (≈۳۰ گرم)</th><th class="n">مقدار</th></tr>
+          <tr><td>کالری</td><td class="n num">84 kcal</td></tr>
+          <tr><td>پروتئین</td><td class="n num">6 g</td></tr>
+          <tr><td>کربوهیدرات</td><td class="n num">≈12 g</td></tr>
+          <tr><td>چربی</td><td class="n num">0.9 g</td></tr>
+          <tr><td>در ۱۰۰ گرم</td><td class="n num">283 kcal · پروتئین 20 g · کربو 44 g · چربی 3 g</td></tr>
+        </table>
+        <p class="small mut">ادعای روی بسته درست است: هر برش تقریباً معادل یک تخم‌مرغ پروتئین دارد. در این برنامه منبع واقعی پروتئین حساب می‌شود، نه فقط نان.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-v">فقط روزهای تمرین</span>
+        <h3>پودر کربوهیدرات کارن</h3>
+        <table>
+          <tr><th>سروینگ</th><th class="n">مقدار</th></tr>
+          <tr><td>سروینگ کامل</td><td class="n num">75 g → 280 kcal · کربو 70 g</td></tr>
+          <tr><td>مصرف برنامه (نصف)</td><td class="n num">38 g → 140 kcal · کربو 35 g</td></tr>
+          <tr><td>زمان</td><td class="n">بلافاصله بعد تمرین، <span class="num">13:45</span></td></tr>
+        </table>
+        <p class="small mut">کارن پروتئین ندارد؛ پروتئین بعد تمرین از ناهار ساعت <bdi class="num">14:15</bdi> می‌آید. روزهای استراحت حذفش کن.</p>
+      </div>
+    </div>
+
+    <!-- ===== FRUIT ===== -->
+    <h2>میوه‌ها — هر روز دست‌کم دو واحد</h2>
+    <p class="mut">میوه در این برنامه تزئینی نیست: قبل و بعد تمرین سوخت سریع است، سرکار جلوی افت قند و هوس فست‌فود را می‌گیرد.</p>
+    <div class="grid g3">
+      <div class="card fruit"><span class="fname">موز</span><span class="fk num">105 kcal · کربو 27 g</span><p class="small mut">بهترین میوه دور تمرین؛ با کارن یا داخل جو دوسر.</p></div>
+      <div class="card fruit"><span class="fname">خرما</span><span class="fk num">۲ عدد ≈ 50 kcal · کربو 13 g</span><p class="small mut">انرژی فوری قبل تمرین وقتی صبحانه سبک بوده.</p></div>
+      <div class="card fruit"><span class="fname">سیب</span><span class="fk num">95 kcal · کربو 25 g</span><p class="small mut">فیبر بالا؛ میان‌وعده سرکار با کره بادام‌زمینی سیرکننده می‌شود.</p></div>
+      <div class="card fruit"><span class="fname">پرتقال</span><span class="fk num">70 kcal · کربو 17 g</span><p class="small mut">ویتامین C و آب؛ همراه ساندویچ کره بادام‌زمینی.</p></div>
+      <div class="card fruit"><span class="fname">انگور</span><span class="fk num">۱۵۰ g ≈ 105 kcal · کربو 27 g</span><p class="small mut">جایگزین موز بعد تمرین؛ خوردنش راحت و سریع است.</p></div>
+      <div class="card fruit"><span class="fname">انار</span><span class="fk num">۱ عدد ≈ 145 kcal · کربو 33 g</span><p class="small mut">روی ماست یونانی یا کنار شام؛ برای تنوع هفته‌ای ۲–۳ بار.</p></div>
+      <div class="card fruit"><span class="fname">کیوی</span><span class="fk num">۲ عدد ≈ 85 kcal · کربو 20 g</span><p class="small mut">فیبر و ویتامین C بالا؛ عصرانه سبک.</p></div>
+      <div class="card fruit"><span class="fname">توت‌فرنگی</span><span class="fk num">۱۵۰ g ≈ 50 kcal · کربو 12 g</span><p class="small mut">حجم زیاد، کالری کم؛ روی جو دوسر یا ماست.</p></div>
+      <div class="card fruit"><span class="fname">هندوانه (فصلش)</span><span class="fk num">۳۰۰ g ≈ 90 kcal · کربو 23 g</span><p class="small mut">آبرسان بعد تمرین تابستانی؛ جایگزین بخشی از کارن نه، همراهش.</p></div>
+    </div>
+
+    <!-- ===== SUGGESTIONS ===== -->
+    <h2>پیشنهادهای اضافه — برای وقتی منوها تکراری شدند</h2>
+    <p class="mut">این‌ها انتخاب‌های خودم برای تنوع‌اند؛ هرکدام را می‌توانی جای وعده هم‌ارزشش در منوها بگذاری.</p>
+    <div class="grid g2">
+      <div class="card sug"><span class="tag tag-v">اسموتی</span><h3>شیرموز کره بادام‌زمینی</h3><p>شیر <bdi class="num">300 ml</bdi> + موز ۱ عدد + کره بادام‌زمینی <bdi class="num">20 g</bdi> + عسل <bdi class="num">10 g</bdi> + ۲ خرما.</p><p class="mac num">≈480 kcal · پروتئین 17 g · کربو 68 g · چربی 16 g</p><p>جایگزین صبحانه + کارن در روزی که وقت نداری.</p></div>
+      <div class="card sug"><span class="tag tag-c">ساندویچ</span><h3>تن ماهی و نان سه نان</h3><p>تن ماهی در آب (آبکش‌شده) <bdi class="num">100 g</bdi> + نان سه نان ۲ برش + خیارشور و کاهو.</p><p class="mac num">≈300 kcal · پروتئین 38 g · کربو 26 g · چربی 3 g</p><p>پروتئین‌ترین میان‌وعده قابل‌حمل برای سرکار.</p></div>
+      <div class="card sug"><span class="tag tag-o">غذای خانه</span><h3>عدس‌پلو با مرغ</h3><p>عدس‌پلو پخته <bdi class="num">300 g</bdi> + سینه مرغ <bdi class="num">100 g</bdi> + ماست <bdi class="num">100 g</bdi>.</p><p class="mac num">≈640 kcal · پروتئین 50 g · کربو 78 g · چربی 10 g</p><p>جایگزین ناهار روز C؛ فیبر عدس سیرکنندگی را بالا می‌برد.</p></div>
+      <div class="card sug"><span class="tag tag-l">غذای خانه</span><h3>خوراک لوبیا چیتی</h3><p>لوبیا پخته <bdi class="num">250 g</bdi> + نان سه نان ۱ برش + روغن زیتون <bdi class="num">5 g</bdi>.</p><p class="mac num">≈455 kcal · پروتئین 24 g · کربو 65 g · چربی 8 g</p><p>شام ارزان و پر فیبر؛ جایگزین عدسی روز استراحت.</p></div>
+      <div class="card sug"><span class="tag tag-p">صبحانه</span><h3>سیب‌زمینی و تخم‌مرغ</h3><p>سیب‌زمینی آب‌پز <bdi class="num">250 g</bdi> + تخم‌مرغ ۲ عدد + سفیده ۱ عدد + نان سه نان ۱ برش.</p><p class="mac num">≈465 kcal · پروتئین 28 g · کربو 62 g · چربی 11 g</p><p>جایگزین صبحانه روز B برای تنوع طعم.</p></div>
+      <div class="card sug"><span class="tag tag-s">دسر پروتئینی</span><h3>ماست یونانی، عسل و انار</h3><p>ماست یونانی <bdi class="num">200 g</bdi> + عسل <bdi class="num">10 g</bdi> + دانه انار <bdi class="num">80 g</bdi> + گردو <bdi class="num">10 g</bdi>.</p><p class="mac num">≈285 kcal · پروتئین 22 g · کربو 32 g · چربی 8 g</p><p>جایگزین وعده قبل سرکار؛ شیرینیِ کنترل‌شده به‌جای هوس آخر شب.</p></div>
+    </div>
+
+    <!-- ===== SWAPS ===== -->
+    <h2>جدول جایگزینی — هم‌ارزش عوض کن، نه حدسی</h2>
+    <div class="card">
+      <h3>منبع کربوهیدرات (هر ردیف ≈ <span class="num">100 kcal</span> و <span class="num">≈25 g</span> کربو)</h3>
+      <table>
+        <tr><th>قلم</th><th class="n">مقدار</th><th>قلم</th><th class="n">مقدار</th></tr>
+        <tr><td>برنج پخته</td><td class="n num">77 g</td><td>ماکارونی پخته</td><td class="n num">65 g</td></tr>
+        <tr><td>سیب‌زمینی آب‌پز</td><td class="n num">115 g</td><td>جو دوسر خشک</td><td class="n num">26 g</td></tr>
+        <tr><td>نان سه نان</td><td class="n num">1.2 برش</td><td>کارن</td><td class="n num">27 g</td></tr>
+      </table>
+      <h3 style="margin-top:16px">منبع پروتئین (هر ردیف ≈ <span class="num">30 g</span> پروتئین)</h3>
+      <table>
+        <tr><th>قلم</th><th class="n">مقدار</th><th>قلم</th><th class="n">مقدار</th></tr>
+        <tr><td>سینه مرغ پخته</td><td class="n num">97 g</td><td>جوجه‌کباب</td><td class="n num">115 g</td></tr>
+        <tr><td>گوشت چرخ‌کرده پخته</td><td class="n num">115 g</td><td>تن ماهی در آب</td><td class="n num">115 g</td></tr>
+        <tr><td>تخم‌مرغ</td><td class="n num">5 عدد</td><td>نان سه نان + ماست یونانی</td><td class="n num">۲ برش + 150 g</td></tr>
+      </table>
+      <p class="small mut">قانون بشقاب غذای خانه: نصف بشقاب برنج/کربو، یک کف دست‌ونیم پروتئین (مرغ/گوشت/خورشتِ گوشتی)، بقیه سالاد و سبزی؛ روغن روی غذا را جدا حساب کن.</p>
+    </div>
+
+    <!-- ===== FAST FOOD ===== -->
+    <h2>فست‌فود و قدم — دو قانون ساده</h2>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag tag-o">هفته‌ای حداکثر ۲ بار، برنامه‌ریزی‌شده</span>
+        <h3>فست‌فود ممنوع نیست؛ بی‌حساب بودنش مشکل است</h3>
+        <ul class="tight">
+          <li>مرغ گریل یا تک‌برگر ساده؛ بدون سیب‌زمینی سرخ‌کرده و نوشابه (همان یک وعده می‌تواند <bdi class="num">1,200–1,800 kcal</bdi> با فقط <bdi class="num">25–40 g</bdi> پروتئین باشد).</li>
+          <li>اول پروتئین را بخور؛ آن روز را در میانگین هفته حساب کن، نه اینکه فردایش جبران کنی.</li>
+          <li>قانون «وعده بعدی»: بعد از پرخوری، وعده بعدی یک وعده معمولیِ پروتئینیِ خانه است — نه حذف غذا، نه تمرین تنبیهی.</li>
+          <li>نمک فست‌فود تا ۱–۳ روز آب نگه می‌دارد و وزن و کمرِ صبح فردا را الکی بالا نشان می‌دهد؛ به میانگین ۷ روزه نگاه کن.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag tag-l">از صفر، پلکانی</span>
+        <h3>قدم روزانه <bdi class="num">6,000–8,000</bdi></h3>
+        <ul class="tight">
+          <li>هفته اول: میانگین راحتِ خودت را پیدا کن و <bdi class="num">80%</bdi> آن را هر روز برو؛ بعد هر هفته حدود <bdi class="num">10%</bdi> اضافه کن.</li>
+          <li>قدم‌ها را تکه‌تکه جمع کن: قبل تمرین، بین وعده‌ها، بعد شام؛ هر <bdi class="num">60–90</bdi> دقیقه نشستن، ۵ دقیقه راه برو.</li>
+          <li>همین قدم‌ها به‌تنهایی می‌تواند سرعت افزایش وزنت را از <bdi class="num">0.375</bdi> به حدود <bdi class="num">0.2 kg</bdi> در هفته برساند، بدون اینکه کمتر بخوری.</li>
+          <li>اگر درد کمر با راه‌رفتن بیشتر از <bdi class="num">1–2</bdi> از ۱۰ بالا رفت، همان‌جا توقف و فردا کمتر.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">کالری‌ها برآوردهای استاندارد جداول ارزش غذایی‌اند و برای غذای خانه (روغن پخت) ±۱۰٪ خطا طبیعی است؛ برای همین ۲ تا ۴ هفته اول، روغن و کره بادام‌زمینی و غلات را وزن کن تا مازاد واقعی‌ات معلوم شود.</div>
+  </section>
+
+  <footer>
+    <p>این صفحه برنامه عمومی آموزشی است، نه نسخه پزشکی؛ اگر بیماری یا محدودیت غذایی خاصی داری، با پزشک یا متخصص تغذیه‌ات هماهنگ کن.</p>
+    <p class="src">منابع کلیدی: Iraki et al. 2019, <i>Sports</i> (نرخ حجم و مازاد) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710/">PMC6680710</a> · Morton et al. 2018 (پروتئین ۱٫۶–۲٫۲ گرم/کیلو). ارزش غذایی نان سه نان از جدول روی بسته خودت خوانده شده؛ بقیه اقلام از جداول استاندارد ارزش غذایی با گردکردن معمول.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.dbtn');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      b.setAttribute('aria-selected','true');
+      document.querySelectorAll('.day').forEach(function(d){ d.classList.remove('on'); });
+      document.getElementById(b.getAttribute('data-day')).classList.add('on');
+    });
+  });
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+</body>
+</html>
